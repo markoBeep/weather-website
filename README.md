@@ -25,15 +25,10 @@ The weather service only knows coordinates, not city names, so each search sends
 
 ## Run it yourself
 
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/markoBeep/weather-website.git
-   ```
-
-2. Open the folder in VS Code.
-3. Start `index.html` with the Live Server extension.
-
+Clone the repository and open `index.html` in your browser:
+```bash
+git clone https://github.com/markoBeep/weather-website.git
+```
 You don't need an API key or any packages.
 
 ## What I learned so far
