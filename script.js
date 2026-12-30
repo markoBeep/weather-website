@@ -1,3 +1,5 @@
+import { ServerError } from "./ServerError.js";
+
 const weatherCodeMap = {
 	"0": "Clear sky",
 	"1": "Mainly clear",
@@ -47,6 +49,9 @@ async function getCoordinatesFromCityName(name) {
     const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(name)}`;
 
     const response = await fetch(url);
+    if (!response.ok) {
+        throw new ServerError();
+    }
     const data = await response.json();
 
     if (data.results === undefined) { 
@@ -71,6 +76,9 @@ async function getCoordinatesFromCityName(name) {
 async function getWeatherFromCoordinates(latitude, longitude) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}&current=temperature_2m,weather_code,wind_speed_10m`;
     const response = await fetch(url);
+    if (!response.ok) {
+        throw new ServerError();
+    }
     const data = await response.json();
 
     return {
@@ -158,11 +166,17 @@ form.addEventListener("submit", async (event) => {
         drawWeather(coordinateObject, weatherObject);
 
     } catch (error) {
+        if (error instanceof ServerError) {
+            console.error("The weather service has a problem. Please try again later!");
+            showError("The weather service has a problem. Please try again later!");
+            return;
+        }
         console.error("The weather could not be loaded. Check your internet connection and try again!")
         showError("The weather could not be loaded. Check your internet connection and try again!");
     } finally {
         removeLoading();
-        clearInput();
     }
+    
+    clearInput();
 
 });
