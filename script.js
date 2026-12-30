@@ -38,6 +38,7 @@ const weatherCity = document.querySelector(".weather-city");
 const weatherCountry = document.querySelector(".weather-country");
 const weatherTemperature = document.querySelector(".weather-temperature");
 const weatherWindSpeed = document.querySelector(".weather-wind-speed");
+const weatherText = document.querySelector(".weather-text");
 
 async function getCoordinatesFromCityName(name) {
 
@@ -82,8 +83,19 @@ function drawWeather(coordinateObject, weatherObject) {
     weatherCountry.textContent = `Country: ${coordinateObject.country}`;
     weatherTemperature.textContent = `Current Temperature: ${weatherObject.temperature} °C`;
     weatherWindSpeed.textContent = `Wind Speed: ${weatherObject.windSpeed} km/h`
+
+    const weatherCode = weatherObject.weatherCode;
+    weatherText.textContent = getTextFromWeatherCode(weatherCode);
     
     weatherContainer.classList.add("on");
+}
+
+function getTextFromWeatherCode(code) {
+    const text = weatherCodeMap[code];
+    if (text === undefined) {
+        return "Unknown weather";
+    }
+    return text;
 }
 
 function removeWeatherMessage() {
