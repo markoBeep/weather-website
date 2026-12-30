@@ -14,7 +14,7 @@ This is a small learning project. I'm a computer science student with a Java bac
 - [x] Show the country, wind speed and weather in words
 - [x] Show a loading message
 - [x] Handle connection and server errors
-- [ ] Split the code into modules
+- [x] Split the code into modules
 
 ## How it works
 
