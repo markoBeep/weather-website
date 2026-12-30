@@ -50,16 +50,16 @@ label {
     border-radius: 11px;
 }
 
-.message-area {
+.error {
     color: rgb(160, 30, 30);
 }
 
 .weather-container {
-    display: none;
+    visibility: hidden;
 }
 
 .weather-container.on {
-    display: block;
+    visibility: visible;
     width: 90%;
     background-color: blanchedalmond;
     border-radius: 15px;

@@ -30,9 +30,11 @@ const weatherCodeMap = {
 	"99": "Thunderstorm with heavy hail"
 };
 
+const form = document.querySelector("form");
 const cityInput = document.querySelector("#city-input");
 const searchButton = document.querySelector(".search-btn");
-const messageArea = document.querySelector(".message-area");
+const error = document.querySelector(".error");
+const loading = document.querySelector(".loading");
 const weatherContainer = document.querySelector(".weather-container");
 const weatherCity = document.querySelector(".weather-city");
 const weatherCountry = document.querySelector(".weather-country");
@@ -51,10 +53,12 @@ async function getCoordinatesFromCityName(name) {
         return null;
     }
 
-    const cityName = data.results[0].name;
-    const countryName = data.results[0].country;
-    const long = data.results[0].longitude;
-    const lat = data.results[0].latitude;
+    const results = data.results[0];
+
+    const cityName = results.name;
+    const countryName = results.country;
+    const long = results.longitude;
+    const lat = results.latitude;
 
     return { 
         city: cityName,
@@ -64,7 +68,7 @@ async function getCoordinatesFromCityName(name) {
     };
 }
 
-async function getWeatherFromCoordinates(longitude, latitude) {
+async function getWeatherFromCoordinates(latitude, longitude) {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(latitude)}&longitude=${encodeURIComponent(longitude)}&current=temperature_2m,weather_code,wind_speed_10m`;
     const response = await fetch(url);
     const data = await response.json();
@@ -98,6 +102,14 @@ function getTextFromWeatherCode(code) {
     return text;
 }
 
+function showLoading() {
+    loading.textContent = "Loading...";
+}
+
+function removeLoading() {
+    loading.textContent = "";
+}
+
 function removeWeatherMessage() {
     weatherContainer.classList.remove("on");
 }
@@ -106,42 +118,51 @@ function clearInput() {
     cityInput.value = "";
 }
 
-function isInputNotEmpty(text) {
-    return text !== "";
+function isInputEmpty(text) {
+    return text === "";
 }
 
 function showError(message) {
-    messageArea.textContent = message; 
+    error.textContent = message; 
 }
 
 function removeError() {
-    messageArea.textContent = "";
+    error.textContent = "";
 }
 
 
-searchButton.addEventListener("click", async (event) => {
+form.addEventListener("submit", async (event) => {
     event.preventDefault();
     removeError();
     removeWeatherMessage();
 
-    const trimmedCityInput = cityInput.value.trim();
+    try {
+        const trimmedCityInput = cityInput.value.trim();
 
-    if (!isInputNotEmpty(trimmedCityInput)) {
-        console.log(cityInput.value);
-        showError("Please enter a city");
-        return;
+        if (isInputEmpty(trimmedCityInput)) {
+            showError("Please enter a city");
+            return;
+        }
+
+        showLoading();
+        const coordinateObject = await getCoordinatesFromCityName(trimmedCityInput); 
+        if (coordinateObject === null) {
+            showError("No city found. Please enter another city name");
+            return;
+        }
+        const longitude = coordinateObject.longitude;
+        const latitude = coordinateObject.latitude; 
+
+        const weatherObject = await getWeatherFromCoordinates(latitude, longitude);
+        
+        drawWeather(coordinateObject, weatherObject);
+
+    } catch (error) {
+        console.error("The weather could not be loaded. Check your internet connection and try again!")
+        showError("The weather could not be loaded. Check your internet connection and try again!");
+    } finally {
+        removeLoading();
+        clearInput();
     }
-    const coordinateObject = await getCoordinatesFromCityName(trimmedCityInput); 
-    if (coordinateObject === null) {
-        showError("No city found. Please enter another city name");
-        return;
-    }
-    const longitude = coordinateObject.longitude;
-    const latitude = coordinateObject.latitude; 
 
-    const weatherObject = await getWeatherFromCoordinates(longitude, latitude);
-    
-    drawWeather(coordinateObject, weatherObject);
-
-    clearInput();
 });
