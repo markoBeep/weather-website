@@ -11,9 +11,9 @@ This is a small learning project. I'm a computer science student with a Java bac
 - [x] Search for a city by name
 - [x] Show the current temperature
 - [x] Show a message if the input is empty or the city isn't found
-- [ ] Show the country, wind speed and weather in words
-- [ ] Show a loading message
-- [ ] Handle connection and server errors
+- [x] Show the country, wind speed and weather in words
+- [x] Show a loading message
+- [x] Handle connection and server errors
 - [ ] Split the code into modules
 
 ## How it works
@@ -25,18 +25,31 @@ The weather service only knows coordinates, not city names, so each search sends
 
 ## Run it yourself
 
-Clone the repository and open `index.html` in your browser:
-```bash
-git clone https://github.com/markoBeep/weather-website.git
-```
-You don't need an API key or any packages.
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/markoBeep/weather-website.git
+   ```
+
+2. Start a local web server in the project folder. If you have Python installed, for example:
+
+   ```bash
+   cd weather-website
+   python3 -m http.server
+   ```
+
+3. Open the address of your server in the browser. For the Python example, that's `http://localhost:8000`.
+
+The project uses JavaScript modules, so opening `index.html` directly won't work. You don't need an API key or any packages.
 
 ## What I learned so far
 
 - Getting data from an API with `fetch`
-- What a promise is, and why `async` functions need `await`
+- What a promise is, and why calls to `jasync` functions need `await`
 - Telling "city not found" apart from a real error
 - Making user input safe to use in a URL
+- Handling server errors and connection problems separately
+- Why modules need a server to load in a browser 
 
 ## Credits
 
