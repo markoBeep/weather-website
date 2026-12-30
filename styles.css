@@ -54,7 +54,12 @@ label {
     color: rgb(160, 30, 30);
 }
 
-.on {
+.weather-container {
+    display: none;
+}
+
+.weather-container.on {
+    display: block;
     width: 90%;
     background-color: blanchedalmond;
     border-radius: 15px;
