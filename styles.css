@@ -15,7 +15,7 @@ body {
     flex-direction: column;
     width: 90%;
     margin: auto;
-    padding: 5rem;
+    padding: 1.5rem;
     background-color: rgb(255, 213, 178);
     border-radius: 15px;
 }
@@ -28,10 +28,13 @@ form {
 
 .input-and-btn {
     display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 #city-input {
     flex: 1;
+    min-width: 0;
     padding: .6rem;
     margin-block: 1rem;
     border: none;
@@ -44,7 +47,7 @@ label {
 
 .search-btn { 
     padding: .6rem;
-    margin: 1rem; 
+    margin-block: 1rem; 
     background-color: white;
     border: none;
     border-radius: 11px;
@@ -63,7 +66,7 @@ label {
     width: 90%;
     background-color: blanchedalmond;
     border-radius: 15px;
-    padding: 4rem;
+    padding: 1.5rem;
     margin: auto;
     margin-block: 1rem;
     text-align: center;
